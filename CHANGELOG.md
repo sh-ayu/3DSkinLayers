@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.0]
+
+- Published the first stable release with the Frost project icon.
+
 ## [0.1.1]
 
 - Added the Frost skin illustration to the project README and package listing metadata.

@@ -1,6 +1,6 @@
 format = 4
 id = "github.com/sh-ayu/3DSkinLayers"
-version = "0.1.1"
+version = "1.0.0"
 
 [info]
 name = "3D Skin Layers for Bedrock"
