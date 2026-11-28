@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1]
+
+- Added the Frost skin illustration to the project README and package listing metadata.
+
 ## [0.1.0]
 
 - Added voxel geometry for the hat, jacket, sleeves, and trousers on 64×64 classic and slim skins.

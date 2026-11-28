@@ -1,5 +1,7 @@
 # 3D Skin Layers for Bedrock
 
+<img src="assets/icon.png" width="128" height="128" alt="Frost skin with raised outer layers">
+
 A LeviLamina client mod that gives the outer layer of standard 64×64 player skins real depth. Hats, jackets, sleeves, and trousers follow the player model on both classic and slim skins. Geometry is generated when the client loads or updates a skin.
 
 **Compatibility** · Windows x64 · Minecraft Bedrock **1.26.60.5** · LeviLamina **26.60.9**

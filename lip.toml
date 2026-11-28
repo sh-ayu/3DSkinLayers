@@ -1,11 +1,12 @@
 format = 4
 id = "github.com/sh-ayu/3DSkinLayers"
-version = "0.1.0"
+version = "0.1.1"
 
 [info]
 name = "3D Skin Layers for Bedrock"
 description = "Gives hats, jackets, sleeves, and trousers real depth on standard 64×64 player skins."
 tags = ["visual", "skin"]
+logo = "https://raw.githubusercontent.com/sh-ayu/3DSkinLayers/v{{version}}/assets/icon.png"
 
 [[variants.""]]
 side = "client"
