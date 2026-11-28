@@ -1,0 +1,7 @@
+# Changelog
+
+## [0.1.0]
+
+- Added voxel geometry for the hat, jacket, sleeves, and trousers on 64×64 classic and slim skins.
+- Generates geometry on client skin updates. Applies to supported skins on local and remote players.
+- Targets Minecraft Bedrock 1.26.60.5 on Windows x64 with LeviLamina 26.60.9.

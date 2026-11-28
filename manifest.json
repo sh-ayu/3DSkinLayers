@@ -1,0 +1,7 @@
+{
+  "name": "SkinLayers3D",
+  "entry": "SkinLayers3D.dll",
+  "version": "0.1.0",
+  "type": "native",
+  "platform": "client"
+}

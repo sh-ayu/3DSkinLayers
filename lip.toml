@@ -1,0 +1,20 @@
+format = 4
+id = "github.com/sh-ayu/3DSkinLayers"
+version = "0.1.0"
+
+[info]
+name = "3D Skin Layers for Bedrock"
+description = "Gives hats, jackets, sleeves, and trousers real depth on standard 64×64 player skins."
+tags = ["visual", "skin"]
+
+[[variants.""]]
+side = "client"
+platform = "win-x64"
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina" = "26.60.9"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://{{id}}/releases/download/v{{version}}/3DSkinLayers-client-windows-x64.zip"]
+place = [{ src = "SkinLayers3D/", dest = "mods/SkinLayers3D/" }]
