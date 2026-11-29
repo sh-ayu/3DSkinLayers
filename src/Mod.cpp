@@ -21,13 +21,17 @@ constexpr auto SlimGeometry = "geometry.humanoid.customSlim";
 constexpr auto HatDepth = 0.65f;
 constexpr auto ClothingDepth = 0.35f;
 
+constexpr unsigned MaxSkinUpdateLogs = 16;
+std::atomic_uint remainingSkinUpdateLogs{MaxSkinUpdateLogs};
+
 void logSkinUpdate(std::string_view result) noexcept {
-    static std::atomic_uint remaining{16};
-    unsigned count = remaining.load(std::memory_order_relaxed);
+    unsigned count = remainingSkinUpdateLogs.load(std::memory_order_relaxed);
     while (count != 0) {
-        if (remaining.compare_exchange_weak(count, count - 1, std::memory_order_relaxed)) {
+        if (remainingSkinUpdateLogs.compare_exchange_weak(count, count - 1, std::memory_order_relaxed)) {
             try {
-                ll::mod::NativeMod::current()->getLogger().info("Skin update: {}", result);
+                if (auto self = ll::mod::NativeMod::current()) {
+                    self->getLogger().info("Skin update: {}", result);
+                }
             } catch (...) {
                 // Logging should not interrupt a skin update.
             }
@@ -262,7 +266,12 @@ public:
     bool load() { return true; }
 
     bool enable() {
-        auto& logger = ll::mod::NativeMod::current()->getLogger();
+        auto self = ll::mod::NativeMod::current();
+        if (!self) {
+            return false;
+        }
+        auto& logger = self->getLogger();
+        remainingSkinUpdateLogs.store(MaxSkinUpdateLogs, std::memory_order_relaxed);
         if (UpdateSkin::hook() == 0) {
             logger.info("Client skin update hook enabled");
             return true;
@@ -271,7 +280,7 @@ public:
         return false;
     }
 
-    bool disable() { return UpdateSkin::unhook() == 0; }
+    bool disable() { return UpdateSkin::unhook(); }
 };
 
 Mod mod;

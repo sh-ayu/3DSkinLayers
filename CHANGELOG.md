@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1]
+
+### Fixed
+
+- Fixed disabling the mod being reported as a failure even when the skin update hook was removed.
+- Restored the skin update log limit each time the mod is enabled.
+- Skipped logging, and refused to enable, when the mod instance is unavailable instead of dereferencing a null pointer.
+
 ## [1.0.0]
 
 - Published the first stable release with the Frost project icon.
